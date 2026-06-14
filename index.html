@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Ordering and Delivery Management System</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/Food order.css" />
+    <link rel="stylesheet" href="css/toast.css" />
+  </head>
+  <body>
+    <div id="toast-container"></div>
+
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="login-page" class="login-wrapper">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="marquee-container">
+            <div class="marquee-content">
+              <i class="fas fa-utensils"></i> WELCOME TO OUR FOOD ORDERING
+              SYSTEM &nbsp;&nbsp;&nbsp;
+              <i class="fas fa-star"></i> &nbsp;&nbsp;&nbsp;
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            id="username"
+            class="form-input"
+            placeholder="username"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div style="position: relative">
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="password"
+              style="padding-right: 45px"
+            />
+            <i
+              class="fas fa-eye"
+              id="toggle-login-password"
+              style="
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+                color: var(--text-light);
+              "
+            ></i>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button id="login-btn" class="btn btn-primary" type="button">
+            LOGIN
+          </button>
+          <button id="signup-btn" class="btn btn-secondary">SIGN UP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SIGNUP PAGE ==================== -->
+    <div id="signup-page" class="login-wrapper" style="display: none">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="marquee-container">
+            <div class="marquee-content">
+              <i class="fas fa-user-plus"></i> CREATE YOUR ACCOUNT
+              &nbsp;&nbsp;&nbsp; <i class="fas fa-star"></i> &nbsp;&nbsp;&nbsp;
+              JOIN OUR FOOD COMMUNITY
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            id="signup-username"
+            class="form-input"
+            placeholder="username"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input
+            type="tel"
+            id="signup-phone"
+            class="form-input"
+            placeholder="09xxxxxxxx or +251xxxxxxxxx"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div style="position: relative">
+            <input
+              type="password"
+              id="signup-password"
+              class="form-input"
+              placeholder="password"
+              style="padding-right: 45px"
+            />
+            <i
+              class="fas fa-eye"
+              id="toggle-signup-password"
+              style="
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+                color: var(--text-light);
+              "
+            ></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <div style="position: relative">
+            <input
+              type="password"
+              id="signup-confirm-password"
+              class="form-input"
+              placeholder="confirm password"
+              style="padding-right: 45px"
+            />
+            <i
+              class="fas fa-eye"
+              id="toggle-confirm-password"
+              style="
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+                color: var(--text-light);
+              "
+            ></i>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button id="create-account-btn" class="btn btn-primary">
+            CREATE ACCOUNT
+          </button>
+          <button id="back-to-login-btn" class="btn btn-secondary">
+            BACK TO LOGIN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CUSTOMER DASHBOARD ==================== -->
+    <div id="customer-dashboard" class="dashboard" style="display: none">
+      <header class="dashboard-header">
+        <div class="user-controls">
+          <div class="user-badge">
+            <i class="fas fa-user"></i> <span id="customer-username">User</span>
+          </div>
+          <div class="user-badge" style="background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.3);border-radius:8px;padding:4px 12px;font-size:0.85rem;">
+            <i class="fas fa-wallet" style="color:#d4af37;"></i>
+            <span style="color:#aaa;margin-left:4px;">Balance:</span>
+            <span id="customer-balance" style="color:#d4af37;font-weight:700;margin-left:4px;">Loading...</span>
+          </div>
+        </div>
+        <div class="header-title-container marquee-container">
+          <div class="marquee-content">
+            WELCOME TO OUR EXCLUSIVE FOOD ORDERING SERVICE
+            &nbsp;&nbsp;|&nbsp;&nbsp; Fresh Food &nbsp;&nbsp;|&nbsp;&nbsp; Fast
+            Delivery &nbsp;&nbsp;|&nbsp;&nbsp; Enjoy Your Meal
+          </div>
+        </div>
+        <button id="customer-logout" class="btn-logout">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </header>
+      <div class="container">
+        <div class="nav-tabs">
+          <div class="nav-item active" onclick="switchTab('customer', 'menu')">
+            <i class="fas fa-book-open"></i> Menu
+          </div>
+          <div class="nav-item" onclick="switchTab('customer', 'cart')">
+            <i class="fas fa-shopping-cart"></i> Cart
+          </div>
+          <div class="nav-item" onclick="switchTab('customer', 'orders')">
+            <i class="fas fa-receipt"></i> Orders
+          </div>
+          <div class="nav-item" onclick="switchTab('customer', 'comments')">
+            <i class="fas fa-comments"></i> Comments
+          </div>
+          <div class="nav-item" onclick="switchTab('customer', 'wallet')">
+            <i class="fas fa-wallet"></i> Wallet
+          </div>
+        </div>
+        <!-- Menu Tab -->
+        <div id="customer-menu-tab" class="tab-content active">
+          <div class="d-flex justify-content-between mb-4">
+            <h2 class="card-title">Our Menu</h2>
+            <select
+              id="category-filter"
+              class="form-input"
+              style="width: 200px"
+            >
+              <option value="all">All Categories</option>
+              <option value="Pizza">Pizza</option>
+              <option value="Burger">Burger</option>
+              <option value="Salad">Salad</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Habesha Foods">Habesha Foods</option>
+            </select>
+          </div>
+          <div id="menu-items" class="grid-container"></div>
+        </div>
+        <!-- Cart Tab -->
+        <div id="customer-cart-tab" class="tab-content">
+          <h2 class="card-title">Your Cart</h2>
+          <div
+            class="card p-4"
+            style="
+              width: 100%;
+              min-height: 60vh;
+              display: flex;
+              flex-direction: column;
+              padding: 60px !important;
+            "
+          >
+            <div id="cart-items" class="mb-4"></div>
+            <div
+              class="cart-summary"
+              style="border-top: 1px solid #333; padding-top: 20px"
+            >
+              <h3 class="price-tag text-right" id="cart-total">
+                Total: 0.00 Birr
+              </h3>
+              <div class="form-group mt-4">
+                <label class="form-label">Delivery Address</label>
+                <input
+                  type="text"
+                  id="delivery-address"
+                  class="form-input"
+                  placeholder="House number, Street name..."
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Method</label>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+                  <label class="payment-option" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid #333;border-radius:10px;cursor:pointer;color:var(--text-light);transition:all 0.2s;">
+                    <input type="radio" name="payment-method" value="CBE" checked style="accent-color:#d4af37;" />
+                    <i class="fas fa-university" style="color:#d4af37;"></i> CBE Transfer
+                  </label>
+                  <label class="payment-option" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid #333;border-radius:10px;cursor:pointer;color:var(--text-light);transition:all 0.2s;">
+                    <input type="radio" name="payment-method" value="Telebirr" style="accent-color:#d4af37;" />
+                    <i class="fas fa-mobile-alt" style="color:#00b09b;"></i> Telebirr
+                  </label>
+                  <label class="payment-option" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid #333;border-radius:10px;cursor:pointer;color:var(--text-light);transition:all 0.2s;">
+                    <input type="radio" name="payment-method" value="Chapa" style="accent-color:#d4af37;" />
+                    <img src="https://chapa.co/asset/images/chapa_logo.svg" alt="Chapa" style="height:18px;" onerror="this.style.display='none'" />
+                    <span>Pay via Chapa</span>
+                  </label>
+                  <label class="payment-option" id="wallet-payment-option" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid #333;border-radius:10px;cursor:pointer;color:var(--text-light);transition:all 0.2s;">
+                    <input type="radio" name="payment-method" value="Wallet" style="accent-color:#d4af37;" />
+                    <i class="fas fa-wallet" style="color:#d4af37;"></i>
+                    <span>Wallet / Balance</span>
+                    <span id="wallet-balance-display" style="color:#d4af37;font-size:0.8rem;margin-left:4px;"></span>
+                  </label>
+                </div>
+                <!-- Smart payment info box -->
+                <div id="payment-info-box" style="margin-top:10px;padding:10px 14px;border-radius:8px;font-size:0.82rem;background:rgba(212,175,55,0.07);border:1px solid #333;color:#aaa;display:none;"></div>
+                <small id="payment-hint" style="color:#888;font-size:0.78rem;margin-top:6px;display:block;">
+                  CBE / Telebirr: Admin will confirm payment manually. &nbsp;|&nbsp; Chapa: Pay online instantly.
+                </small>
+              </div>
+              <button
+                id="place-order-btn"
+                class="btn btn-primary w-100"
+                style="width:100%;margin-top:20px;font-size:1rem;padding:14px;"
+              >
+                <i class="fas fa-shopping-bag"></i> PLACE ORDER &amp; PAY
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Orders Tab -->
+        <div id="customer-orders-tab" class="tab-content">
+          <h2 class="card-title">My Order History</h2>
+          <div
+            id="orders-list"
+            class="grid-container"
+            style="grid-template-columns: 1fr"
+          ></div>
+        </div>
+        <!-- Comments Tab -->
+        <div id="customer-comments-tab" class="tab-content">
+          <h2 class="card-title">💬 Comments & Support</h2>
+          <div class="card p-4" style="margin-bottom:20px;">
+            <h3 style="font-size:1.1rem;margin-bottom:12px;color:#d4af37;">Submit a Comment</h3>
+            <textarea id="customer-comment-input" class="form-input" rows="4" placeholder="Ask a question, report an issue, or leave feedback..." style="resize:vertical;margin-bottom:10px;"></textarea>
+            <button id="customer-comment-submit-btn" class="btn btn-primary" style="width:100%;">
+              <i class="fas fa-paper-plane"></i> Send Comment
+            </button>
+          </div>
+          <h3 style="font-size:1rem;margin-bottom:12px;color:#aaa;">Your Comments</h3>
+          <div id="customer-comments-list" style="display:grid;gap:12px;">
+            <p style="text-align:center;color:#888;padding:40px;">No comments yet. Submit one above!</p>
+          </div>
+        </div>
+
+        <!-- Wallet Tab -->
+        <div id="customer-wallet-tab" class="tab-content">
+          <h2 class="card-title">💰 My Wallet</h2>
+          <!-- Top-up card rendered by JS -->
+          <div id="customer-wallet-topup-area">
+            <div style="text-align:center;padding:40px;color:#888;">
+              <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+              <p style="margin-top:10px;">Loading wallet...</p>
+            </div>
+          </div>
+          <!-- Transaction history -->
+          <h3 style="font-size:1rem;margin-bottom:12px;color:#aaa;margin-top:20px;">Transaction History</h3>
+          <div id="customer-wallet-history">
+            <p style="text-align:center;color:#888;padding:20px;">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <div id="admin-dashboard" class="dashboard" style="display: none">
+      <header class="dashboard-header">
+        <div class="user-controls">
+          <div class="user-badge" style="color: var(--warning-color)">
+            <i class="fas fa-shield-alt"></i> Administrator
+          </div>
+        </div>
+        <div class="header-title-container marquee-container">
+          <div class="marquee-content">
+            ADMINISTRATION PANEL &nbsp;&nbsp;|&nbsp;&nbsp; MANAGE MENU
+            &nbsp;&nbsp;|&nbsp;&nbsp; TRACK ORDERS &nbsp;&nbsp;|&nbsp;&nbsp;
+            DELIVERY METRICS
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <!-- Notification Bell -->
+          <div style="position:relative;cursor:pointer;" id="notif-bell-wrap" onclick="toggleNotifPanel()">
+            <i class="fas fa-bell" style="font-size:1.3rem;color:#d4af37;"></i>
+            <span id="notif-badge" style="
+              display:none;position:absolute;top:-6px;right:-6px;
+              background:#ff3b30;color:#fff;border-radius:50%;
+              width:18px;height:18px;font-size:0.65rem;font-weight:700;
+              display:flex;align-items:center;justify-content:center;
+            ">0</span>
+          </div>
+          <button id="admin-logout" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Notification Panel -->
+      <div id="notif-panel" style="
+        display:none;position:fixed;top:64px;right:16px;width:340px;max-height:480px;
+        background:#1a1a2e;border:1px solid #d4af37;border-radius:12px;
+        z-index:9999;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,0.5);
+        font-family:'Outfit',sans-serif;
+      ">
+        <div style="padding:14px 16px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:#d4af37;font-size:0.95rem;"><i class="fas fa-bell"></i> Notifications</strong>
+          <div style="display:flex;gap:10px;">
+            <span style="color:#555;font-size:0.72rem;">Auto-refreshes every 15s</span>
+            <button onclick="markAllNotifsRead()" style="background:none;border:none;color:#888;font-size:0.78rem;cursor:pointer;">Mark all read</button>
+            <button onclick="toggleNotifPanel()" style="background:none;border:none;color:#888;font-size:1rem;cursor:pointer;">&times;</button>
+          </div>
+        </div>
+        <div id="notif-list" style="padding:8px 0;">
+          <p style="text-align:center;color:#555;padding:20px;font-size:0.85rem;">No notifications yet</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="nav-tabs">
+          <div class="nav-item active" onclick="switchTab('admin', 'menu')">
+            Menu Management
+          </div>
+          <div class="nav-item" onclick="switchTab('admin', 'orders')">
+            Orders Management
+          </div>
+          <div class="nav-item" onclick="switchTab('admin', 'delivery')">
+            Delivery Management
+          </div>
+          <div class="nav-item" onclick="switchTab('admin', 'analytics')">
+            <i class="fas fa-chart-line"></i> Analytics
+          </div>
+          <div class="nav-item" onclick="switchTab('admin', 'comments'); renderAdminComments();">
+            <i class="fas fa-comments"></i> Comments
+          </div>
+          <div class="nav-item" onclick="switchTab('admin', 'wallet'); renderAdminWallet();">
+            <i class="fas fa-wallet"></i> Wallet
+          </div>
+        </div>
+        <!-- Admin Menu Tab -->
+        <div id="admin-menu-tab" class="tab-content active">
+          <div class="admin-controls">
+            <h3 class="card-title">Add / Edit Item</h3>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px"
+            >
+              <input
+                type="text"
+                id="item-name"
+                class="form-input"
+                placeholder="Item Name"
+              />
+              <input
+                type="number"
+                id="item-price"
+                class="form-input"
+                placeholder="Price"
+              />
+              <input
+                type="text"
+                id="item-category"
+                class="form-input"
+                placeholder="Category"
+              />
+              <input
+                type="text"
+                id="item-image"
+                class="form-input"
+                placeholder="Image URL"
+              />
+              <input
+                type="text"
+                id="item-description"
+                class="form-input"
+                placeholder="Description"
+                style="grid-column: span 2"
+              />
+            </div>
+            <div class="mt-4" style="display: flex; gap: 10px">
+              <label
+                style="
+                  color: white;
+                  display: flex;
+                  align-items: center;
+                  gap: 5px;
+                "
+              >
+                <input type="checkbox" id="item-available" checked /> Available
+              </label>
+              <button
+                id="add-item-btn"
+                class="btn btn-primary"
+                style="margin-left: auto"
+              >
+                Add Item
+              </button>
+              <button id="update-item-btn" class="btn btn-secondary">
+                Update
+              </button>
+              <button
+                id="delete-item-btn"
+                class="btn"
+                style="background: #ff3b30; color: white"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Category</th>
+                  <th>Image</th>
+                  <th>Active</th>
+                </tr>
+              </thead>
+              <tbody id="admin-menu-table"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Admin Orders Tab -->
+        <div id="admin-orders-tab" class="tab-content">
+          <div class="admin-controls">
+            <div style="display: flex; gap: 15px">
+              <select id="order-status" class="form-input">
+                <option value="Pending">Set Status: Pending</option>
+                <option value="Confirmed">Set Status: Confirmed</option>
+                <option value="Preparing">Set Status: Preparing</option>
+                <option value="On the way">Set Status: On the way</option>
+                <option value="Delivered">Set Status: Delivered</option>
+              </select>
+              <select id="payment-status" class="form-input">
+                <option value="Pending">Payment: Pending</option>
+                <option value="Paid">Payment: Paid</option>
+                <option value="Failed">Payment: Failed</option>
+              </select>
+              <button id="update-order-btn" class="btn btn-primary">
+                Update Order
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>User</th>
+                  <th>Items</th>
+                  <th>Amount (Birr)</th>
+                  <th>Address</th>
+                  <th>Payment Method</th>
+                  <th>Payment Status</th>
+                  <th>Order Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Admin Delivery Tab -->
+        <div id="admin-delivery-tab" class="tab-content">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-number" id="total-riders">0</div>
+              <div class="stat-label">Active Riders</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="total-orders">0</div>
+              <div class="stat-label">Total Orders</div>
+            </div>
+          </div>
+          <div class="admin-controls">
+            <button id="add-rider-modal-btn" class="btn btn-primary">
+              Add Rider
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Customer</th>
+                  <th>Order ID</th>
+                  <th>Address</th>
+                  <th>Load</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="riders-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Analytics Tab -->
+        <div id="admin-analytics-tab" class="tab-content">
+          <div class="admin-controls" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+            <h3 class="card-title" style="margin:0;"><i class="fas fa-chart-line"></i> Restaurant Analytics</h3>
+            <select id="analytics-period" class="form-input" style="width:180px;">
+              <option value="today">Today</option>
+              <option value="week">Last 7 Days</option>
+              <option value="month">Last 30 Days</option>
+              <option value="all">All Time</option>
+            </select>
+            <button id="analytics-refresh-btn" class="btn btn-secondary">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+          <div id="analytics-content" style="margin-top:20px;">
+            <div style="text-align:center;padding:40px;color:#888;">
+              <i class="fas fa-chart-bar" style="font-size:3rem;margin-bottom:15px;display:block;color:#d4af37;"></i>
+              <p>Click the Analytics tab to load data.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Comments Tab -->
+        <div id="admin-comments-tab" class="tab-content">
+          <h2 class="card-title">💬 Customer Comments</h2>
+          <div id="admin-comments-list" style="display:grid;gap:14px;">
+            <p style="text-align:center;color:#888;padding:40px;"><i class="fas fa-spinner fa-spin"></i> Loading comments...</p>
+          </div>
+        </div>
+
+        <!-- Admin Wallet Tab -->
+        <div id="admin-wallet-tab" class="tab-content">
+          <h2 class="card-title">💰 Wallet Management</h2>
+
+          <!-- Hotel (Restaurant) Balance Card -->
+          <div class="card p-4" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(212,175,55,0.05));border:1.5px solid #d4af37;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div style="font-size:0.8rem;color:#aaa;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">
+                  <i class="fas fa-hotel" style="color:#d4af37;"></i> Restaurant Account Balance
+                </div>
+                <div id="hotel-balance-display" style="font-size:2rem;font-weight:800;color:#d4af37;">Loading...</div>
+                <div style="font-size:0.75rem;color:#888;margin-top:2px;">Total revenue received from wallet payments</div>
+              </div>
+              <button onclick="renderAdminWallet()" style="background:rgba(212,175,55,0.15);border:1px solid #d4af37;color:#d4af37;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.85rem;">
+                <i class="fas fa-sync-alt"></i> Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Top-up form -->
+          <div class="card p-4" style="margin-bottom:24px;">
+            <h3 style="font-size:1.1rem;margin-bottom:14px;color:#d4af37;">Top-Up Customer Balance</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;">
+              <div>
+                <label class="form-label">Customer</label>
+                <select id="topup-user-select" class="form-input">
+                  <option value="">-- Select Customer --</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Amount (Birr)</label>
+                <input type="number" id="topup-amount-input" class="form-input" placeholder="e.g. 500" min="1" step="0.01" />
+              </div>
+              <button id="topup-submit-btn" class="btn btn-primary" style="white-space:nowrap;">
+                <i class="fas fa-plus-circle"></i> Top Up
+              </button>
+            </div>
+          </div>
+          <!-- Customer balance list -->
+          <h3 style="font-size:1rem;margin-bottom:12px;color:#aaa;">Customer Balances</h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>Balance (Birr)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-wallet-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DELIVERY DASHBOARD ==================== -->
+    <div id="delivery-dashboard" class="dashboard" style="display: none">
+      <header class="dashboard-header">
+        <div class="user-controls">
+          <div class="user-badge" style="color: var(--success-color)">
+            <i class="fas fa-motorcycle"></i>
+            <span id="rider-profile-name">Rider</span>
+            <span
+              class="status-dot"
+              style="
+                height: 10px;
+                width: 10px;
+                background-color: #4cd964;
+                border-radius: 50%;
+                display: inline-block;
+                margin-left: 8px;
+              "
+            ></span>
+            <span style="font-size: 0.8rem; margin-left: 4px; color: #4cd964"
+              >Active</span
+            >
+          </div>
+        </div>
+        <div class="header-title-container marquee-container">
+          <div class="marquee-content">
+            DELIVERY MANAGEMENT SYSTEM &nbsp;&nbsp;|&nbsp;&nbsp; RIDER TRACKING
+            &nbsp;&nbsp;|&nbsp;&nbsp; ORDER DISPATCH &nbsp;&nbsp;|&nbsp;&nbsp;
+            OPTIMIZED ROUTES
+          </div>
+        </div>
+        <button id="delivery-logout" class="btn-logout">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </header>
+      <div class="container">
+        <ul class="nav-tabs" style="margin-bottom: 2rem">
+          <li class="nav-item active" onclick="switchTab('delivery', 'orders')">
+            Delivery Management
+          </li>
+          <li
+            class="nav-item"
+            id="tab-rider-profile"
+            onclick="switchTab('delivery', 'profile')"
+          >
+            Rider Management
+          </li>
+        </ul>
+        <!-- Rider Profile Tab -->
+        <div
+          id="delivery-profile-tab"
+          class="tab-content"
+          style="display: none"
+        >
+          <div class="card p-4">
+            <h2
+              class="card-title mb-4"
+              style="text-align: center; font-size: 2.5rem"
+            >
+              Rider Information
+            </h2>
+            <div
+              id="rider-profile-details"
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px"
+            >
+              <p class="text-muted">Loading profile...</p>
+            </div>
+          </div>
+        </div>
+        <!-- Delivery Orders Tab -->
+        <div id="delivery-orders-tab" class="tab-content active">
+          <div class="stats-grid mb-20">
+            <div class="stat-box">
+              <div class="stat-number" id="rider-pending-count">0</div>
+              <div class="stat-label">Pending Pickups</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number" id="rider-delivered-count">0</div>
+              <div class="stat-label">Completed</div>
+            </div>
+          </div>
+          <div class="admin-controls">
+            <select id="delivery-filter" class="form-input">
+              <option value="all">All Deliveries</option>
+              <option value="pending">Pending Pickup</option>
+              <option value="out-for-delivery">On The Way</option>
+              <option value="delivered">Completed</option>
+            </select>
+          </div>
+          <div
+            id="delivery-orders-list"
+            class="grid-container"
+            style="display: block"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD RIDER ==================== -->
+    <div id="add-rider-modal" class="modal-overlay">
+      <div class="custom-modal">
+        <div class="custom-modal-header">
+          <h3>🏍️ Assign Rider to Order</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+
+        <!-- Step 1: Select from DB riders -->
+        <div class="form-group">
+          <label class="form-label">Select Rider <span style="color:#d4af37;">(from registered riders only)</span></label>
+          <select id="rider-select" class="form-input">
+            <option value="">-- Loading riders... --</option>
+          </select>
+          <small style="color:#888;font-size:0.78rem;">Only the 5 pre-registered riders can be assigned.</small>
+        </div>
+
+        <!-- Auto-filled from selected rider -->
+        <div class="form-group">
+          <label class="form-label">Rider Phone</label>
+          <input type="text" id="rider-phone" class="form-input" placeholder="Auto-filled" readonly
+            style="background:#1a1a1a;cursor:not-allowed;opacity:0.7;" />
+        </div>
+
+        <!-- Step 2: Select Order -->
+        <div class="form-group">
+          <label class="form-label">Order ID <span style="color:#d4af37;">(select from pending orders)</span></label>
+          <select id="rider-order-id" class="form-input">
+            <option value="">-- Select Order --</option>
+          </select>
+        </div>
+
+        <!-- Auto-filled from selected order -->
+        <div class="form-group">
+          <label class="form-label">Customer Name</label>
+          <input type="text" id="delivered-customer-name" class="form-input" placeholder="Auto-filled from order"
+            style="background:#1a1a1a;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Delivery Address <span style="color:#4cd964;font-size:0.75rem;">(auto-filled from order)</span></label>
+          <input type="text" id="rider-customer-address" class="form-input" placeholder="Auto-filled from order" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="rider-status" class="form-input">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <!-- Hidden fields kept for backward compat -->
+        <input type="hidden" id="rider-name" value="" />
+        <input type="hidden" id="initial-orders" value="0" />
+
+        <button id="save-rider-btn" class="btn btn-primary w-100" style="width:100%;">
+          <i class="fas fa-motorcycle"></i> Assign Rider
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+      // ==================== MAIN APP ENTRY POINT ====================
+      import {
+        initData,
+        currentUser,
+        setCurrentUser,
+        users,
+        saveData,
+      } from "./js/storage.js";
+      import {
+        renderMenu,
+        renderCart,
+        renderCustomerOrders,
+        setupCustomerListeners,
+        validateUsername,
+        validatePassword,
+        loadBalance,
+        renderComments,
+        setupCommentsPolling,
+        setupCommentSubmitHandler,
+        renderWalletHistory,
+      } from "./js/customer.js";
+      import {
+        renderAdminMenu,
+        renderAdminOrders,
+        renderAdminRiders,
+        setupAdminListeners,
+        renderAdminComments,
+        renderAdminWallet,
+      } from "./js/admin.js";
+      import {
+        renderDeliveryOrders,
+        renderDeliveryRiders,
+        setupDeliveryListeners,
+      } from "./js/delivery.js";
+      import {
+        renderAnalytics,
+        setupAnalyticsListeners,
+      } from "./js/analytics.js";
+      import { showToast } from "./js/toast.js";
+
+      // Initialize data on load
+      initData();
+
+      // ── Handle Chapa return + Session restore ───────────────────
+      // Single async function handles everything in the right order.
+      (async function initApp() {
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const isTopup   = urlParams.get("topup")   === "success";
+        const isPayment = urlParams.get("payment") === "success";
+
+        // Base path: works on both localhost and 127.0.0.1
+        const basePath = window.location.pathname
+          .replace(/\/index\.html$/, '/')
+          .replace(/([^/])$/, '$1/');
+
+        // ── STEP 1: Process Chapa return if applicable ────────────
+        if (isTopup) {
+          const topupUserId = parseInt(urlParams.get("user_id") || "0");
+          const topupTxRef  = urlParams.get("tx_ref") || "";
+          const topupAmount = parseFloat(urlParams.get("amount") || "0");
+
+          window.history.replaceState({}, document.title, window.location.pathname);
+
+          if (topupUserId > 0 && topupTxRef) {
+            try {
+              const vRes  = await fetch(`${basePath}php/chapa_topup_verify.php?tx_ref=${encodeURIComponent(topupTxRef)}&user_id=${topupUserId}&amount=${topupAmount}`);
+              const vData = await vRes.json();
+              console.log("💰 Topup verify result:", vData);
+              // Credit if status is "success" — also trust "pending" (Chapa test mode)
+              if (vData.status === "success" || vData.status === "pending") {
+                window._topupReturnSuccess = true;
+                window._topupReturnAmount  = vData.amount || topupAmount;
+                window._topupNewBalance    = vData.new_balance || 0;
+              }
+            } catch(e) {
+              console.warn("Topup verify failed:", e);
+              // Network error — assume success, DB may have been updated
+              window._topupReturnSuccess = true;
+              window._topupReturnAmount  = topupAmount;
+            }
+          }
+        }
+
+        if (isPayment) {
+          const returnOrderId = parseInt(urlParams.get("order_id") || "0");
+          const txRef         = urlParams.get("tx_ref") || "";
+
+          window.history.replaceState({}, document.title, window.location.pathname);
+
+          if (txRef) {
+            try {
+              const vRes = await fetch(`${basePath}php/chapa_verify.php?tx_ref=${encodeURIComponent(txRef)}&order_id=${returnOrderId}`);
+              const vData = await vRes.json();
+              console.log("✅ Payment verify:", vData);
+            } catch(e) {}
+          }
+          if (returnOrderId) {
+            try {
+              await fetch(`${basePath}php/update_order.php`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ order_id: returnOrderId, payment_status: "Paid", status: "Confirmed" })
+              });
+            } catch(e) {}
+          }
+          window._chapaReturnOrderId = returnOrderId;
+          window._chapaReturnSuccess = true;
+        }
+
+        // ── STEP 2: Restore session ───────────────────────────────
+        const savedSession = localStorage.getItem('session_user');
+        if (savedSession) {
+          try {
+            const savedUser = JSON.parse(savedSession);
+            if (savedUser && savedUser.username) {
+              setCurrentUser(savedUser);
+              await loginSuccess(savedUser);
+              return; // done — loginSuccess handles everything
+            }
+          } catch(e) {
+            localStorage.removeItem('session_user');
+          }
+        }
+
+        // No saved session — show login page (default)
+      })();
+
+      // ── Tab switching ───────────────────────────────────────────
+      window.switchTab = function (dashboard, tab) {
+        const prefix = dashboard;
+        document
+          .querySelectorAll(`#${prefix}-dashboard .tab-content`)
+          .forEach((el) => {
+            el.classList.remove("active");
+            el.style.display = "none";
+          });
+        document
+          .querySelectorAll(`#${prefix}-dashboard .nav-item`)
+          .forEach((el) => el.classList.remove("active"));
+
+        const tabEl = document.getElementById(`${prefix}-${tab}-tab`);
+        if (tabEl) {
+          tabEl.classList.add("active");
+          tabEl.style.display = "block";
+        }
+
+        document
+          .querySelectorAll(`#${prefix}-dashboard .nav-item`)
+          .forEach((item) => {
+            if (
+              item.getAttribute("onclick") &&
+              item.getAttribute("onclick").includes(`'${tab}'`)
+            ) {
+              item.classList.add("active");
+            }
+          });
+
+        // Load analytics when tab is opened
+        if (prefix === "admin" && tab === "analytics") {
+          renderAnalytics();
+        }
+        // Load comments/wallet when those tabs are opened
+        if (prefix === "admin" && tab === "comments") {
+          if (window.renderAdminComments) window.renderAdminComments();
+        }
+        if (prefix === "admin" && tab === "wallet") {
+          if (window.renderAdminWallet) window.renderAdminWallet();
+        }
+        // Customer wallet tab — load history
+        if (prefix === "customer" && tab === "wallet") {
+          const cu = window.currentUser;
+          if (cu && cu.id) renderWalletHistory(cu.id);
+        }
+      };
+
+      // ── Password toggle helper ──────────────────────────────────
+      function setupPasswordToggle(toggleId, inputId) {
+        const toggle = document.getElementById(toggleId);
+        const input = document.getElementById(inputId);
+        if (!toggle || !input) return;
+        toggle.addEventListener("click", () => {
+          const isPassword = input.type === "password";
+          input.type = isPassword ? "text" : "password";
+          toggle.className = isPassword ? "fas fa-eye-slash" : "fas fa-eye";
+          toggle.style.cssText =
+            "position:absolute;right:15px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--text-light);";
+        });
+      }
+      setupPasswordToggle("toggle-login-password", "password");
+      setupPasswordToggle("toggle-signup-password", "signup-password");
+      setupPasswordToggle("toggle-confirm-password", "signup-confirm-password");
+
+      // ── Show / hide pages ───────────────────────────────────────
+      function showPage(pageId) {
+        [
+          "login-page",
+          "signup-page",
+          "customer-dashboard",
+          "admin-dashboard",
+          "delivery-dashboard",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = id === pageId ? "block" : "none";
+        });
+      }
+
+      // ── LOGIN ───────────────────────────────────────────────────
+      document
+        .getElementById("login-btn")
+        .addEventListener("click", async () => {
+          const username = document.getElementById("username").value.trim();
+          const password = document.getElementById("password").value.trim();
+
+          if (!username || !password) {
+            showToast("Please enter username and password", "warning");
+            return;
+          }
+
+          try {
+            const res = await fetch("php/login.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username, password }),
+            });
+            const data = await res.json();
+
+            if (data.success) {
+              setCurrentUser(data.user);
+              loginSuccess(data.user);            } else {
+              // Fallback: check localStorage users
+              const { users } = await import("./js/storage.js");
+              const localUser = users.find(
+                (u) => u.username === username && u.password === password,
+              );
+              if (localUser) {
+                const user = {
+                  username: localUser.username,
+                  userType: localUser.userType,
+                };
+                setCurrentUser(user);
+                loginSuccess(user);
+              } else {
+                showToast(data.message || "Invalid credentials", "error");
+              }
+            }
+          } catch (err) {
+            // Offline fallback
+            const { users } = await import("./js/storage.js");
+            const localUser = users.find(
+              (u) => u.username === username && u.password === password,
+            );
+            if (localUser) {
+              const user = {
+                username: localUser.username,
+                userType: localUser.userType,
+              };
+              setCurrentUser(user);
+              loginSuccess(user);
+            } else {
+              showToast("Server offline. Check XAMPP is running.", "error");
+            }
+          }
+        });
+
+      async function loginSuccess(user) {
+        showToast(`Welcome, ${user.username}!`, "success");
+        if (user.userType === "admin") {
+          showPage("admin-dashboard");
+          setupAdminListeners();
+          setupAnalyticsListeners();
+          startNotifPolling();
+
+          // Expose admin comment/wallet renderers globally for onclick handlers
+          window.renderAdminComments = renderAdminComments;
+          window.renderAdminWallet   = renderAdminWallet;
+        } else if (user.userType === "delivery") {
+          showPage("delivery-dashboard");
+          document.getElementById("rider-profile-name").textContent =
+            user.username;
+          renderDeliveryOrders();
+          renderDeliveryRiders();
+          setupDeliveryListeners();
+        } else {
+          showPage("customer-dashboard");
+          document.getElementById("customer-username").textContent =
+            user.username;
+          renderMenu();
+          renderCart();
+          renderCustomerOrders();
+          setupCustomerListeners();
+
+          // Load wallet balance and start comment polling
+          if (user.id) {
+            loadBalance(user.id);
+            setupCommentsPolling(user.id);
+            setupCommentSubmitHandler(user.id, user.username);
+          }
+
+          // ── Show top-up success banner if returning from Chapa top-up ──
+          if (window._topupReturnSuccess) {
+            const added = parseFloat(window._topupReturnAmount || 0).toFixed(2);
+            window._topupReturnSuccess = false;
+            // Load fresh balance from DB, then show toast with real number
+            if (user.id) {
+              try {
+                const bRes  = await fetch(`php/get_balance.php?user_id=${user.id}&_t=${Date.now()}`);
+                const bData = await bRes.json();
+                const newBal = bData.status === "success"
+                  ? parseFloat(bData.balance).toFixed(2)
+                  : (window._topupNewBalance || "?");
+                showToast(`✅ Wallet topped up! +${added} Birr added. New balance: ${newBal} Birr`, "success");
+                // Refresh balance display in header + wallet tab
+                loadBalance(user.id);
+              } catch(e) {
+                showToast(`✅ Wallet topped up! +${added} Birr added.`, "success");
+                if (user.id) loadBalance(user.id);
+              }
+            }
+            // Switch to wallet tab
+            setTimeout(() => window.switchTab("customer", "wallet"), 600);
+          }
+
+          // ── Show Chapa success banner if returning from payment ──
+          if (window._chapaReturnSuccess) {
+            showPaymentSuccessBanner(window._chapaReturnOrderId);
+            window._chapaReturnSuccess = false;
+            setTimeout(() => {
+              renderCustomerOrders();
+              window.switchTab("customer", "orders");
+            }, 800);
+          }
+        }
+      }
+
+      // ── Notification System ─────────────────────────────────
+      let _notifOpen = false;
+      let _notifData = [];
+
+      window.toggleNotifPanel = function() {
+        _notifOpen = !_notifOpen;
+        const panel = document.getElementById("notif-panel");
+        if (panel) panel.style.display = _notifOpen ? "block" : "none";
+        if (_notifOpen) loadNotifications();
+      };
+
+      window.markAllNotifsRead = function() {
+        _notifData.forEach(n => n.is_read = 1);
+        renderNotifList();
+        updateNotifBadge(0);
+        // Mark read in DB
+        fetch("php/mark_notifications_read.php", { method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({}) }).catch(()=>{});
+      };
+
+      async function loadNotifications() {
+        const list = document.getElementById("notif-list");
+        if (!list) return;
+        try {
+          const res  = await fetch("php/get_notifications.php");
+          const data = await res.json();
+          if (data.status === "success") {
+            _notifData = data.notifications || [];
+            renderNotifList();
+            const unread = _notifData.filter(n => !n.is_read).length;
+            updateNotifBadge(unread);
+          }
+        } catch(e) {
+          list.innerHTML = '<p style="text-align:center;color:#555;padding:16px;font-size:0.82rem;">Could not load notifications</p>';
+        }
+      }
+
+      function renderNotifList() {
+        const list = document.getElementById("notif-list");
+        if (!list) return;
+        if (!_notifData.length) {
+          list.innerHTML = '<p style="text-align:center;color:#555;padding:20px;font-size:0.85rem;">No notifications yet</p>';
+          return;
+        }
+        const eventColors = {
+          new_order:"#d4af37", confirmed:"#4cd964", preparing:"#ff9500",
+          on_the_way:"#5ac8fa", delivered:"#4cd964", paid:"#4cd964"
+        };
+        list.innerHTML = _notifData.slice(0,30).map(n => {
+          const color = eventColors[n.event] || "#888";
+          const bg    = n.is_read ? "transparent" : "rgba(212,175,55,0.07)";
+          return `
+            <div style="padding:12px 16px;border-bottom:1px solid #222;background:${bg};cursor:pointer;"
+                 onclick="window.switchTab('admin','orders')">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div style="flex:1;">
+                  <div style="color:${color};font-size:0.85rem;font-weight:600;margin-bottom:3px;">${n.title || n.event}</div>
+                  <div style="color:#aaa;font-size:0.78rem;line-height:1.4;">${n.message || ""}</div>
+                </div>
+                ${!n.is_read ? '<div style="width:8px;height:8px;border-radius:50%;background:#d4af37;flex-shrink:0;margin-top:4px;"></div>' : ''}
+              </div>
+              <div style="color:#555;font-size:0.72rem;margin-top:4px;">${n.sent_at || ""}</div>
+            </div>`;
+        }).join("");
+      }
+
+      function updateNotifBadge(count) {
+        const badge = document.getElementById("notif-badge");
+        if (!badge) return;
+        if (count > 0) {
+          badge.style.display = "flex";
+          badge.textContent   = count > 99 ? "99+" : count;
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      // Auto-poll notifications every 15s when admin is logged in
+      let _notifInterval = null;
+      function startNotifPolling() {
+        loadNotifications();
+        _notifInterval = setInterval(() => {
+          loadNotifications();
+        }, 15000);
+      }
+      function stopNotifPolling() {
+        if (_notifInterval) clearInterval(_notifInterval);
+      }
+
+      // Close panel when clicking outside
+      document.addEventListener("click", (e) => {
+        const panel = document.getElementById("notif-panel");
+        const bell  = document.getElementById("notif-bell-wrap");
+        if (_notifOpen && panel && !panel.contains(e.target) && !bell.contains(e.target)) {
+          _notifOpen = false;
+          panel.style.display = "none";
+        }
+      });
+
+      // ── Payment success banner (3-second display with countdown) ──
+      function showPaymentSuccessBanner(orderId) {
+        const SHOW_MS = 3000; // 3 seconds
+        const banner = document.createElement("div");
+        banner.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:2147483647;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;";
+
+        banner.innerHTML = `
+          <div style="background:#1a1a2e;border:3px solid #4cd964;border-radius:18px;padding:36px 30px;max-width:440px;width:92%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.7);position:relative;">
+            <div style="font-size:4.5rem;margin-bottom:10px;animation:bounce 0.6s ease;">✅</div>
+            <h2 style="color:#4cd964;margin:0 0 8px;font-size:1.7rem;font-weight:700;">Payment Successful!</h2>
+            <p style="color:#ccc;margin:0 0 6px;font-size:1rem;">
+              Order <strong style="color:#fff;font-size:1.2rem;">#${orderId || ""}</strong> has been paid via Chapa.
+            </p>
+            <p style="color:#888;font-size:0.88rem;margin:0 0 20px;">
+              Your order is now confirmed and being prepared. 🍕
+            </p>
+
+            <!-- Countdown timer -->
+            <div style="background:rgba(76,217,100,0.08);border:1px solid #4cd964;border-radius:10px;padding:12px 16px;margin-bottom:20px;">
+              <div style="color:#4cd964;font-size:0.8rem;font-weight:600;margin-bottom:6px;">📸 Screenshot this confirmation</div>
+              <div style="color:#aaa;font-size:0.85rem;">
+                This window closes in <strong id="cert-countdown" style="color:#4cd964;font-size:1.1rem;">3</strong> seconds
+              </div>
+              <div style="margin-top:8px;height:4px;background:#222;border-radius:4px;overflow:hidden;">
+                <div id="cert-progress" style="height:100%;background:#4cd964;width:100%;transition:width 3s linear;"></div>
+              </div>
+            </div>
+
+            <button onclick="document.getElementById('payment-cert-banner').remove()"
+              style="background:#4cd964;color:#000;border:none;padding:13px 28px;border-radius:10px;font-size:1.05rem;font-weight:700;cursor:pointer;width:100%;margin-bottom:10px;">
+              ✓ View My Orders
+            </button>
+            <button onclick="window.print()"
+              style="background:#333;color:#aaa;border:none;padding:10px 20px;border-radius:8px;font-size:0.9rem;cursor:pointer;width:100%;">
+              🖨️ Print Certificate
+            </button>
+          </div>
+        `;
+
+        banner.id = "payment-cert-banner";
+        document.body.appendChild(banner);
+
+        // Countdown timer
+        let sec = 3;
+        const countEl = document.getElementById("cert-countdown");
+        const progEl  = document.getElementById("cert-progress");
+        const interval = setInterval(() => {
+          sec--;
+          if (countEl) countEl.textContent = sec;
+          if (sec <= 0) clearInterval(interval);
+        }, 1000);
+
+        // Shrink progress bar
+        requestAnimationFrame(() => {
+          if (progEl) progEl.style.width = "0%";
+        });
+
+        // Auto-remove after 20s
+        setTimeout(() => {
+          clearInterval(interval);
+          if (banner.parentElement) banner.remove();
+        }, SHOW_MS);
+
+        // Inject bounce animation once
+        if (!document.getElementById('cert-anim')) {
+          const style = document.createElement('style');
+          style.id = 'cert-anim';
+          style.textContent = '@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}';
+          document.head.appendChild(style);
+        }
+      }
+
+      // ── SIGNUP ──────────────────────────────────────────────────
+      document
+        .getElementById("signup-btn")
+        .addEventListener("click", () => showPage("signup-page"));      document
+        .getElementById("back-to-login-btn")
+        .addEventListener("click", () => showPage("login-page"));
+
+      document
+        .getElementById("create-account-btn")
+        .addEventListener("click", async () => {
+          const username = document
+            .getElementById("signup-username")
+            .value.trim();
+          const phone = document
+            .getElementById("signup-phone")
+            .value.trim();
+          const password = document
+            .getElementById("signup-password")
+            .value.trim();
+          const confirm = document
+            .getElementById("signup-confirm-password")
+            .value.trim();
+
+          if (!validateUsername(username)) return;
+
+          // Phone validation — optional but if entered must be valid Ethiopian number
+          if (phone) {
+            const cleanPhone = phone.replace(/[\s\-\(\)]/g, "");
+            const validPhone = /^(0[97]\d{8}|251[97]\d{8}|\+251[97]\d{8})$/.test(cleanPhone);
+            if (!validPhone) {
+              showToast("Phone must be a valid Ethiopian number (e.g. 0912345678)", "error");
+              return;
+            }
+          }
+
+          if (!validatePassword(password)) return;
+          if (password !== confirm)
+            return showToast("Passwords do not match!", "error");
+
+          try {
+            const res = await fetch("php/register.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                username,
+                password,
+                role: "customer",
+                phone: phone || "",
+              }),
+            });
+            const data = await res.json();
+            if (data.status === "success") {
+              showToast("Account created! Please login.", "success");
+              showPage("login-page");
+            } else {
+              showToast(data.message || "Registration failed", "error");
+            }
+          } catch (err) {
+            showToast("Server offline. Check XAMPP.", "error");
+          }
+        });
+
+      // ── LOGOUT ──────────────────────────────────────────────────
+      ["customer-logout", "admin-logout", "delivery-logout"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("click", () => {
+          setCurrentUser(null);
+          stopNotifPolling();
+          showPage("login-page");
+          showToast("Logged out successfully", "info");
+        });
+      });
+
+      // ── ADMIN: Update Order ─────────────────────────────────────
+      document
+        .getElementById("update-order-btn")
+        ?.addEventListener("click", () => {
+          const { updateOrder } = window._adminHelpers || {};
+          if (updateOrder) updateOrder();
+        });
+
+      // ── ADMIN: Rider Modal ──────────────────────────────────────
+      document
+        .getElementById("add-rider-modal-btn")
+        ?.addEventListener("click", () => {
+          document.getElementById("add-rider-modal").classList.add("show");
+        });
+      document.querySelector(".close-modal")?.addEventListener("click", () => {
+        document.getElementById("add-rider-modal").classList.remove("show");
+      });
+
+      // ── ADMIN: Delete Rider ─────────────────────────────────────
+      document
+        .getElementById("riders-table-body")
+        ?.addEventListener("click", (e) => {
+          if (e.target.classList.contains("delete-rider-btn")) {
+            const { deliveryRiders, saveData } = window._storageHelpers || {};
+            // handled inside admin.js
+          }
+        });
+    </script>
+  </body>
+</html>
